@@ -1161,7 +1161,7 @@ document.getElementById("latest").addEventListener("click",e=>{ const c=POS[+e.c
   map.flyTo([c.lat,c.lon],Math.max(map.getZoom(),13),{duration:.6}); setTimeout(()=>c.marker.openPopup(),650); });
 ["r1","r3","r5"].forEach(id=>document.getElementById(id).addEventListener("change",()=>render(false)));
 rs.addEventListener("change",()=>render(false));
-fp.addEventListener("change",()=>{fillAmp();fillTam();fillCase();render(true);});
+fp.addEventListener("change",()=>{ if(!fp.value||!fa.value.startsWith(fp.value+"|")){ fa.value=""; ft.value=""; } fillAmp();fillTam();fillCase();render(true);});
 fa.addEventListener("change",()=>{fillTam();fillCase();render(true);}); ft.addEventListener("change",()=>{fillCase();render(true);}); fc.addEventListener("change",()=>render(true));
 document.getElementById("years").addEventListener("change",()=>{fillAmp();fillTam();fillCase();render(true);});
 document.getElementById("lab").addEventListener("change",e=>map.getContainer().classList.toggle("nolab",!e.target.checked));
